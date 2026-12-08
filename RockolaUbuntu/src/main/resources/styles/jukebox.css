@@ -374,3 +374,31 @@
 .slider:focused .thumb {
     -fx-background-color: -fx-secondary;
 }
+/* ---------- ALBUM ART ---------- */
+.album-art {
+    -fx-background-color: linear-gradient(135deg, #1e1e2e, #2a2a3e);
+    -fx-background-radius: 24px;
+    -fx-border-color: -fx-border-subtle;
+    -fx-border-width: 1;
+    -fx-border-radius: 24px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.6), 20, 0, 0, 8);
+}
+/* ---------- KIOSK MODE HINTS ---------- */
+.kiosk-hint {
+    -fx-text-fill: -fx-text-muted;
+    -fx-font-size: -fx-font-size-sm;
+    -fx-opacity: 0.6;
+}
+/* ---------- ENHANCED LIST CELLS ---------- */
+.jukebox-list .list-cell:selected {
+    -fx-background-color: linear-gradient(to right, rgba(139,92,246,0.2), rgba(236,72,153,0.2));
+    -fx-text-fill: -fx-text-primary;
+    -fx-border-color: -fx-primary;
+    -fx-border-width: 0 0 0 3;
+    -fx-effect: dropshadow(three-pass-box, -fx-primary-glow, 12, 0, 0, 4);
+}
+/* ---------- BUTTON HOVER ENHANCEMENTS ---------- */
+.btn-primary:focused, .btn-coin:focused, .btn-secondary:focused {
+    -fx-border-color: -fx-border-focus;
+    -fx-border-width: 2px;
+}

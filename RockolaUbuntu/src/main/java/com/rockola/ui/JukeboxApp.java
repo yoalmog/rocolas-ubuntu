@@ -6,7 +6,10 @@ import com.rockola.model.AppConfig;
 import com.rockola.model.MediaItem;
 import com.rockola.player.BuiltInPlayer;
 import com.rockola.player.SoundEffects;
+import javafx.animation.FadeTransition;
 import javafx.animation.PauseTransition;
+import javafx.animation.ScaleTransition;
+import javafx.animation.TranslateTransition;
 import javafx.application.Application;
 import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
@@ -19,6 +22,8 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Slider;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
@@ -55,8 +60,18 @@ public class JukeboxApp extends Application {
     private Stage primaryStage;
     private boolean videoExpanded = false;
     private boolean seekingByUser = false;
+    private boolean kioskMode = false;
     private String selectedFolder = null;
     private ResourceBundle messages;
+
+    /* ---------- ALBUM ART ---------- */
+    private final ImageView albumArtView = new ImageView();
+    private static final String DEFAULT_ALBUM_ART = "/assets/images/default-album.png";
+
+    /* ---------- TRANSITIONS ---------- */
+    private final FadeTransition fadeTransition = new FadeTransition(Duration.millis(400));
+    private final ScaleTransition scaleTransition = new ScaleTransition(Duration.millis(300));
+    private final TranslateTransition slideTransition = new TranslateTransition(Duration.millis(350));
 
     private final Label creditsLabel = new Label();
     private final Label nowPlayingLabel = new Label();
@@ -99,6 +114,10 @@ public class JukeboxApp extends Application {
         this.messages = ResourceBundle.getBundle("i18n.messages", new Locale("es", "ES"));
 
         buildUi();
+        initAlbumArt();
+        initTransitions();
+        initKioskMode(stage);
+
         reloadLibrary();
         updateCreditsLabel();
         setupDemoTimer();
@@ -267,16 +286,18 @@ public class JukeboxApp extends Application {
         player.currentTimeProperty().addListener((obs, o, cur) -> updateProgressUi(cur, player.totalDurationProperty().get()));
         player.totalDurationProperty().addListener((obs, o, tot) -> updateProgressUi(player.currentTimeProperty().get(), tot));
         player.currentTrackProperty().addListener((obs, o, item) -> {
+            updateAlbumArt(item);
             if (item == null) {
                 audioOverlayTitle.setText(messages.getString("app.title"));
                 audioOverlaySub.setText(messages.getString("status.idle"));
-                audioOverlayBox.setVisible(true);
+                audioOverlayBox.setVisible(!albumArtView.isVisible());
             } else if (item.isVideo()) {
+                albumArtView.setVisible(false);
                 audioOverlayBox.setVisible(false);
             } else {
                 audioOverlayTitle.setText("♪  " + item.title());
                 audioOverlaySub.setText(item.folderName());
-                audioOverlayBox.setVisible(true);
+                audioOverlayBox.setVisible(!albumArtView.isVisible());
             }
             resetDemoTimer();
         });
@@ -516,7 +537,9 @@ public class JukeboxApp extends Application {
             toggleVideoExpand();
             e.consume();
         } else if (code.equals("F11")) {
-            primaryStage.setFullScreen(!primaryStage.isFullScreen());
+            if (!kioskMode) {
+                primaryStage.setFullScreen(!primaryStage.isFullScreen());
+            }
             e.consume();
         }
     }
@@ -586,6 +609,113 @@ public class JukeboxApp extends Application {
             setText(null);
             setGraphic(row);
         }
+    }
+
+    /* ---------- ALBUM ART INIT ---------- */
+    private void initAlbumArt() {
+        albumArtView.setPreserveRatio(true);
+        albumArtView.setFitWidth(260);
+        albumArtView.setFitHeight(260);
+        albumArtView.setStyle("-fx-background-color: #1e1e2e; -fx-background-radius: 20px;");
+        albumArtView.getStyleClass().add("album-art");
+        // Try to load default album art; fallback handled in updateAlbumArt
+        updateAlbumArt(null);
+        mediaPane.getChildren().add(0, albumArtView);
+        StackPane.setAlignment(albumArtView, Pos.CENTER);
+        albumArtView.setVisible(false);
+    }
+
+    private void updateAlbumArt(MediaItem item) {
+        Image img = null;
+        if (item != null) {
+            // Try to find album art next to the media file (same name, .jpg/.png)
+            java.nio.file.Path mediaPath = java.nio.file.Paths.get(item.filePath());
+            java.nio.file.Path folder = mediaPath.getParent();
+            String baseName = mediaPath.getFileName().toString();
+            int dot = baseName.lastIndexOf('.');
+            String nameWithoutExt = (dot > 0) ? baseName.substring(0, dot) : baseName;
+            for (String ext : new String[]{".jpg", ".jpeg", ".png", ".webp"}) {
+                java.nio.file.Path candidate = folder.resolve(nameWithoutExt + ext);
+                if (candidate.toFile().exists()) {
+                    img = new Image(candidate.toUri().toString(), 260, 260, true, true);
+                    break;
+                }
+            }
+        }
+        if (img == null) {
+            // Fallback to default resource
+            java.net.URL defaultUrl = getClass().getResource(DEFAULT_ALBUM_ART);
+            if (defaultUrl != null) {
+                img = new Image(defaultUrl.toExternalForm(), 260, 260, true, true);
+            } else {
+                // Abstract fallback: colored circle with music note
+                img = null;
+            }
+        }
+        if (img != null) {
+            albumArtView.setImage(img);
+            albumArtView.setVisible(true);
+            audioOverlayBox.setVisible(false);
+        } else {
+            albumArtView.setVisible(false);
+            audioOverlayBox.setVisible(true);
+        }
+    }
+
+    /* ---------- TRANSITIONS INIT ---------- */
+    private void initTransitions() {
+        // Fade for cross-screen transitions
+        fadeTransition.setNode(rootLayout);
+        fadeTransition.setFromValue(1.0);
+        fadeTransition.setToValue(0.0);
+        fadeTransition.setOnFinished(e -> {
+            // placeholder for future screen swaps
+            fadeTransition.setFromValue(0.0);
+            fadeTransition.setToValue(1.0);
+            fadeTransition.play();
+        });
+
+        // Scale for button feedback (reused)
+        scaleTransition.setFromValue(1.0);
+        scaleTransition.setToValue(0.94);
+        scaleTransition.setAutoReverse(true);
+        scaleTransition.setCycleCount(2);
+
+        // Slide for panel reveal/hide
+        slideTransition.setNode(mediaPane);
+        slideTransition.setFromX(50);
+        slideTransition.setToX(0);
+        slideTransition.setOnFinished(e -> slideTransition.stop());
+    }
+
+    private void playTransition(FadeTransition ft) {
+        ft.stop();
+        ft.setFromValue(0.0);
+        ft.setToValue(1.0);
+        ft.playFromStart();
+    }
+
+    /* ---------- KIOSK MODE ---------- */
+    private void initKioskMode(Stage stage) {
+        // Kiosk mode enabled via system property or config flag
+        kioskMode = Boolean.parseBoolean(System.getProperty("rockola.kiosk", "false"));
+        if (kioskMode) {
+            stage.setFullScreenExitHint("");
+            stage.setFullScreenExitKeyCombination(null);
+        }
+    }
+
+    private void enableKioskMode(Stage stage) {
+        if (!kioskMode) return;
+        // Block Alt+F4 and other system shortcuts by consuming them
+        stage.getScene().setOnKeyPressed(e -> {
+            if (e.getCode() == KeyCode.F4 && e.isAltDown()) {
+                e.consume();
+            }
+            if (e.getCode() == KeyCode.ESCAPE) {
+                e.consume();
+            }
+        });
     }
 
     public static void main(String[] args) {
