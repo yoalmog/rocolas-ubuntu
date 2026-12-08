@@ -629,7 +629,7 @@ public class JukeboxApp extends Application {
         Image img = null;
         if (item != null) {
             // Try to find album art next to the media file (same name, .jpg/.png)
-            java.nio.file.Path mediaPath = java.nio.file.Paths.get(item.filePath());
+            java.nio.file.Path mediaPath = item.filePath();
             java.nio.file.Path folder = mediaPath.getParent();
             String baseName = mediaPath.getFileName().toString();
             int dot = baseName.lastIndexOf('.');
@@ -676,8 +676,9 @@ public class JukeboxApp extends Application {
         });
 
         // Scale for button feedback (reused)
-        scaleTransition.setFromValue(1.0);
-        scaleTransition.setToValue(0.94);
+        // JavaFX ScaleTransition uses setBy() for relative scaling from 1.0
+        scaleTransition.setByX(-0.06);
+        scaleTransition.setByY(-0.06);
         scaleTransition.setAutoReverse(true);
         scaleTransition.setCycleCount(2);
 
