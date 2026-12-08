@@ -1,225 +1,287 @@
+/* Rockola Ubuntu v2.0 - Design System */
+/* ---------- TOKENS ---------- */
 .root {
-    -fx-background-color: #090d16;
-    -fx-font-family: "Segoe UI", "DejaVu Sans", "Noto Sans Hebrew", sans-serif;
+    -fx-primary: #6366f1;
+    -fx-primary-hover: #4f46e5;
+    -fx-primary-active: #4338ca;
+    -fx-secondary: #ec4899;
+    -fx-secondary-hover: #db2777;
+    -fx-background: #0f172a;
+    -fx-surface: #1e293b;
+    -fx-surface-hover: #334155;
+    -fx-text-primary: #f8fafc;
+    -fx-text-secondary: #94a3b8;
+    -fx-text-muted: #64748b;
+    -fx-success: #22c55e;
+    -fx-success-hover: #16a34a;
+    -fx-danger: #ef4444;
+    -fx-danger-hover: #dc2626;
+    -fx-warning: #f59e0b;
+    -fx-border-subtle: #334155;
+    -fx-border-focus: #38bdf8;
+    -fx-brand-gold: #fbbf24;
+    -fx-font-size-xs: 11px;
+    -fx-font-size-sm: 12px;
+    -fx-font-size-base: 14px;
+    -fx-font-size-lg: 16px;
+    -fx-font-size-xl: 18px;
+    -fx-font-size-title: 22px;
+    -fx-space-xs: 4px;
+    -fx-space-sm: 8px;
+    -fx-space-md: 16px;
+    -fx-space-lg: 24px;
+    -fx-space-xl: 32px;
+    -fx-radius-sm: 6px;
+    -fx-radius-md: 8px;
+    -fx-radius-lg: 10px;
+    -fx-radius-xl: 12px;
+    -fx-font-family-main: "Inter", "Segoe UI", "DejaVu Sans", "Noto Sans Hebrew", sans-serif;
+    -fx-font-family-mono: "DejaVu Sans Mono", monospace;
+    -fx-background-color: -fx-background;
+    -fx-font-family: -fx-font-family-main;
 }
-
+/* ---------- BARRA SUPERIOR ---------- */
 .top-bar {
     -fx-background-color: linear-gradient(to right, #111827, #1a2234);
-    -fx-border-color: #2a3548;
+    -fx-border-color: -fx-border-subtle;
     -fx-border-width: 0 0 1 0;
-    -fx-padding: 12 18;
+    -fx-padding: -fx-space-md;
+    -fx-spacing: -fx-space-md;
 }
-
 .brand-title {
-    -fx-text-fill: #fbbf24;
-    -fx-font-size: 22px;
+    -fx-text-fill: -fx-brand-gold;
+    -fx-font-size: -fx-font-size-title;
     -fx-font-weight: bold;
 }
-
 .credits-badge {
     -fx-background-color: #064e3b;
     -fx-border-color: #10b981;
     -fx-border-width: 1.5;
-    -fx-border-radius: 8;
-    -fx-background-radius: 8;
+    -fx-border-radius: -fx-radius-md;
+    -fx-background-radius: -fx-radius-md;
     -fx-text-fill: #6ee7b7;
-    -fx-font-size: 18px;
+    -fx-font-size: -fx-font-size-xl;
     -fx-font-weight: bold;
     -fx-padding: 6 14;
+    -fx-min-height: 44px;
 }
-
 .credits-badge-empty {
     -fx-background-color: #450a0a;
-    -fx-border-color: #ef4444;
+    -fx-border-color: -fx-danger;
     -fx-border-width: 1.5;
-    -fx-border-radius: 8;
-    -fx-background-radius: 8;
+    -fx-border-radius: -fx-radius-md;
+    -fx-background-radius: -fx-radius-md;
     -fx-text-fill: #fca5a5;
-    -fx-font-size: 18px;
+    -fx-font-size: -fx-font-size-xl;
     -fx-font-weight: bold;
     -fx-padding: 6 14;
+    -fx-min-height: 44px;
 }
-
 .now-playing {
     -fx-text-fill: #38bdf8;
-    -fx-font-size: 15px;
+    -fx-font-size: -fx-font-size-lg;
     -fx-font-weight: bold;
 }
-
 .alert-banner {
-    -fx-text-fill: #f87171;
-    -fx-font-size: 15px;
+    -fx-text-fill: -fx-danger;
+    -fx-font-size: -fx-font-size-lg;
     -fx-font-weight: bold;
 }
-
 .section-title {
-    -fx-text-fill: #fbbf24;
-    -fx-font-size: 13px;
+    -fx-text-fill: -fx-brand-gold;
+    -fx-font-size: -fx-font-size-sm;
     -fx-font-weight: bold;
-    -fx-padding: 0 0 4 2;
+    -fx-padding: 0 0 -fx-space-xs -fx-space-xs;
 }
-
+/* ---------- BÚSQUEDA ---------- */
 .search-field {
     -fx-background-color: #111827;
-    -fx-border-color: #334155;
-    -fx-border-radius: 8;
-    -fx-background-radius: 8;
-    -fx-text-fill: #f8fafc;
-    -fx-prompt-text-fill: #64748b;
-    -fx-font-size: 14px;
-    -fx-padding: 8 12;
+    -fx-border-color: -fx-border-subtle;
+    -fx-border-radius: -fx-radius-md;
+    -fx-background-radius: -fx-radius-md;
+    -fx-text-fill: -fx-text-primary;
+    -fx-prompt-text-fill: -fx-text-muted;
+    -fx-font-size: -fx-font-size-base;
+    -fx-padding: -fx-space-sm -fx-space-md;
+    -fx-min-height: 44px;
 }
-
 .search-field:focused {
-    -fx-border-color: #38bdf8;
+    -fx-border-color: -fx-border-focus;
 }
 
+/* ---------- BOTONES ---------- */
 .btn-primary {
-    -fx-background-color: #2563eb;
+    -fx-background-color: -fx-primary;
     -fx-text-fill: white;
     -fx-font-weight: bold;
-    -fx-background-radius: 8;
-    -fx-padding: 8 14;
+    -fx-font-size: -fx-font-size-base;
+    -fx-background-radius: -fx-radius-md;
+    -fx-padding: -fx-space-sm -fx-space-md;
+    -fx-min-height: 48px;
     -fx-cursor: hand;
 }
-.btn-primary:hover { -fx-background-color: #3b82f6; }
-
+.btn-primary:hover { -fx-background-color: -fx-primary-hover; }
+.btn-primary:pressed {
+    -fx-background-color: -fx-primary-active;
+    -fx-scale-x: 0.96;
+    -fx-scale-y: 0.96;
+}
 .btn-coin {
     -fx-background-color: #059669;
     -fx-text-fill: white;
     -fx-font-weight: bold;
-    -fx-background-radius: 8;
-    -fx-padding: 8 14;
+    -fx-background-radius: -fx-radius-md;
+    -fx-padding: -fx-space-sm -fx-space-md;
+    -fx-min-height: 48px;
     -fx-cursor: hand;
 }
 .btn-coin:hover { -fx-background-color: #10b981; }
-
+.btn-coin:pressed { -fx-scale-x: 0.96; -fx-scale-y: 0.96; }
 .btn-secondary {
-    -fx-background-color: #1e293b;
-    -fx-border-color: #334155;
-    -fx-border-radius: 8;
-    -fx-background-radius: 8;
-    -fx-text-fill: #e2e8f0;
+    -fx-background-color: -fx-surface;
+    -fx-border-color: -fx-border-subtle;
+    -fx-border-radius: -fx-radius-md;
+    -fx-background-radius: -fx-radius-md;
+    -fx-text-fill: -fx-text-primary;
     -fx-font-weight: bold;
-    -fx-padding: 8 14;
-    -fx-cursor: hand;
-}
-.btn-secondary:hover { -fx-background-color: #334155; }
+    -fx-font-size: -fx-font-size-base;
+    -fx-padding: -fx-space-sm -fx-space-md;
+    -fx-min-height: 44px;
 
-.btn-danger {
-    -fx-background-color: #991b1b;
-    -fx-text-fill: white;
-    -fx-font-weight: bold;
-    -fx-background-radius: 8;
-    -fx-padding: 6 12;
-    -fx-cursor: hand;
-}
-.btn-danger:hover { -fx-background-color: #dc2626; }
-
+/* ---------- TARJETAS ---------- */
 .folder-tile {
     -fx-background-color: #111827;
-    -fx-border-color: #1e293b;
+    -fx-border-color: -fx-border-subtle;
     -fx-border-width: 1.5;
-    -fx-border-radius: 10;
-    -fx-background-radius: 10;
-    -fx-padding: 12 10;
+    -fx-border-radius: -fx-radius-lg;
+    -fx-background-radius: -fx-radius-lg;
+    -fx-padding: -fx-space-md;
+    -fx-min-width: 145px;
+    -fx-min-height: 90px;
     -fx-cursor: hand;
 }
 .folder-tile:hover {
-    -fx-background-color: #1e293b;
-    -fx-border-color: #38bdf8;
+    -fx-background-color: -fx-surface-hover;
+    -fx-border-color: -fx-border-focus;
 }
 .folder-tile-selected {
     -fx-background-color: #172554;
-    -fx-border-color: #fbbf24;
+    -fx-border-color: -fx-brand-gold;
     -fx-border-width: 2;
-    -fx-border-radius: 10;
-    -fx-background-radius: 10;
-    -fx-padding: 12 10;
+    -fx-border-radius: -fx-radius-lg;
+    -fx-background-radius: -fx-radius-lg;
+    -fx-padding: -fx-space-md;
     -fx-cursor: hand;
 }
-
 .folder-tile-title {
-    -fx-text-fill: #f1f5f9;
-    -fx-font-size: 14px;
+    -fx-text-fill: -fx-text-primary;
+    -fx-font-size: -fx-font-size-base;
     -fx-font-weight: bold;
 }
-
 .folder-tile-count {
-    -fx-text-fill: #94a3b8;
-    -fx-font-size: 12px;
+    -fx-text-fill: -fx-text-secondary;
+    -fx-font-size: -fx-font-size-sm;
 }
 
+/* ---------- LISTAS ---------- */
 .jukebox-list {
     -fx-background-color: #0f172a;
     -fx-control-inner-background: #0f172a;
-    -fx-border-color: #1e293b;
-    -fx-border-radius: 10;
-    -fx-background-radius: 10;
-    -fx-padding: 4;
-}
+    -fx-border-color: -fx-border-subtle;
+    -fx-border-radius: -fx-radius-lg;
+    -fx-background-radius: -fx-radius-lg;
 
-.jukebox-list .list-cell {
-    -fx-background-color: transparent;
-    -fx-text-fill: #e2e8f0;
-    -fx-padding: 8 10;
-    -fx-background-radius: 6;
-}
-
-.jukebox-list .list-cell:hover {
-    -fx-background-color: #1e293b;
-}
-
-.jukebox-list .list-cell:selected {
-    -fx-background-color: #1d4ed8;
-    -fx-text-fill: #ffffff;
-}
-
+/* ---------- BADGES ---------- */
 .badge-video {
-    -fx-background-color: #7c3aed;
+    -fx-background-color: -fx-secondary;
     -fx-text-fill: white;
-    -fx-font-size: 10px;
+    -fx-font-size: -fx-font-size-xs;
     -fx-font-weight: bold;
     -fx-padding: 2 6;
-    -fx-background-radius: 4;
+    -fx-background-radius: -fx-radius-sm;
 }
-
 .badge-audio {
-    -fx-background-color: #0284c7;
+    -fx-background-color: -fx-success;
     -fx-text-fill: white;
-    -fx-font-size: 10px;
+    -fx-font-size: -fx-font-size-xs;
     -fx-font-weight: bold;
     -fx-padding: 2 6;
-    -fx-background-radius: 4;
+    -fx-background-radius: -fx-radius-sm;
 }
 
+/* ---------- MEDIA Y CONTROLES ---------- */
 .media-box {
     -fx-background-color: #020617;
-    -fx-border-color: #334155;
+    -fx-border-color: -fx-border-subtle;
     -fx-border-width: 1.5;
-    -fx-border-radius: 10;
-    -fx-background-radius: 10;
+    -fx-border-radius: -fx-radius-lg;
+    -fx-background-radius: -fx-radius-lg;
 }
-
 .player-controls {
     -fx-background-color: #111827;
-    -fx-border-color: #1e293b;
-    -fx-border-radius: 10;
-    -fx-background-radius: 10;
-    -fx-padding: 8 12;
+    -fx-border-color: -fx-border-subtle;
+    -fx-border-radius: -fx-radius-lg;
+    -fx-background-radius: -fx-radius-lg;
+    -fx-padding: -fx-space-sm -fx-space-md;
 }
-
 .time-label {
-    -fx-text-fill: #94a3b8;
-    -fx-font-size: 12px;
-    -fx-font-family: monospace;
+    -fx-text-fill: -fx-text-muted;
+    -fx-font-size: -fx-font-size-sm;
+    -fx-font-family: -fx-font-family-mono;
 }
 
+/* ---------- FOOTER ---------- */
 .footer-bar {
     -fx-background-color: #0b1120;
-    -fx-border-color: #1e293b;
+    -fx-border-color: -fx-border-subtle;
     -fx-border-width: 1 0 0 0;
-    -fx-text-fill: #64748b;
-    -fx-font-size: 12px;
-    -fx-padding: 6 16;
+    -fx-text-fill: -fx-text-muted;
+    -fx-font-size: -fx-font-size-sm;
+    -fx-padding: -fx-space-xs -fx-space-md;
 }
+
+/* ---------- ESTADOS VACÍOS ---------- */
+.empty-state {
+    -fx-text-fill: -fx-text-secondary;
+    -fx-font-size: -fx-font-size-base;
+    -fx-alignment: CENTER;
+}
+
+/* ---------- ACCESIBILIDAD ---------- */
+*:focused {
+    -fx-border-color: -fx-border-focus;
+    -fx-border-width: 2px;
+}
+
+/* ---------- ANIMACIONES ---------- */
+.fade-in { -fx-opacity: 1; }
+.slide-up { -fx-translate-y: 0; }
+    -fx-padding: -fx-space-xs;
+}
+.jukebox-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-text-primary;
+    -fx-padding: -fx-space-sm -fx-space-md;
+    -fx-background-radius: -fx-radius-sm;
+    -fx-min-height: 44px;
+}
+.jukebox-list .list-cell:hover {
+    -fx-background-color: -fx-surface-hover;
+}
+.jukebox-list .list-cell:selected {
+    -fx-background-color: -fx-primary;
+    -fx-text-fill: white;
+}
+    -fx-cursor: hand;
+}
+.btn-secondary:hover { -fx-background-color: -fx-surface-hover; }
+.btn-danger {
+    -fx-background-color: -fx-danger;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: -fx-radius-md;
+    -fx-padding: -fx-space-sm -fx-space-md;
+    -fx-min-height: 44px;
+    -fx-cursor: hand;
+}
+.btn-danger:hover { -fx-background-color: -fx-danger-hover; }

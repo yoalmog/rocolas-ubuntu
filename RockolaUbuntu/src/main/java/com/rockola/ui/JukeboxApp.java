@@ -35,8 +35,10 @@ import javafx.util.Duration;
 import java.net.URL;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Random;
+import java.util.ResourceBundle;
 
 /**
  * Main JavaFX Jukebox application for Ubuntu/WSL with built-in audio/video playback,
@@ -54,18 +56,19 @@ public class JukeboxApp extends Application {
     private boolean videoExpanded = false;
     private boolean seekingByUser = false;
     private String selectedFolder = null;
+    private ResourceBundle messages;
 
     private final Label creditsLabel = new Label();
-    private final Label nowPlayingLabel = new Label("ממתין / Idle");
+    private final Label nowPlayingLabel = new Label();
     private final Label alertLabel = new Label("");
-    private final Label statsLabel = new Label("");
+    private final Label statsLabel = new Label();
     private final TextField searchField = new TextField();
     private final TilePane folderTiles = new TilePane(10, 10);
     private final ListView<MediaItem> trackList = new ListView<>();
     private final ListView<MediaItem> queueList = new ListView<>();
     private final StackPane mediaPane = new StackPane();
-    private final Label audioOverlayTitle = new Label("ROCKOLA UBUNTU");
-    private final Label audioOverlaySub = new Label("בחר שיר או וידאו לניגון");
+    private final Label audioOverlayTitle = new Label();
+    private final Label audioOverlaySub = new Label();
     private final VBox audioOverlayBox = new VBox(6, audioOverlayTitle, audioOverlaySub);
 
     private final Button pauseBtn = new Button("⏸");
@@ -93,6 +96,8 @@ public class JukeboxApp extends Application {
         player.setVolumePercent(cfg.getVolume());
         volumeSlider.setValue(cfg.getVolume());
 
+        this.messages = ResourceBundle.getBundle("i18n.messages", new Locale("es", "ES"));
+
         buildUi();
         reloadLibrary();
         updateCreditsLabel();
@@ -105,7 +110,7 @@ public class JukeboxApp extends Application {
         }
         scene.setOnKeyPressed(this::handleKeyPress);
 
-        stage.setTitle("Rockola Ubuntu — ג'וקבוקס מובנה");
+        stage.setTitle(messages.getString("app.title"));
         stage.setScene(scene);
         stage.setMaximized(true);
         if (cfg.isFullscreen()) {
@@ -119,7 +124,7 @@ public class JukeboxApp extends Application {
         rootLayout = new BorderPane();
 
         // Top bar
-        Label brand = new Label("♪ ROCKOLA UBUNTU");
+        Label brand = new Label(messages.getString("app.title"));
         brand.getStyleClass().add("brand-title");
 
         creditsLabel.getStyleClass().add("credits-badge");
@@ -128,16 +133,16 @@ public class JukeboxApp extends Application {
 
         alertLabel.getStyleClass().add("alert-banner");
 
-        Button coinBtn = button("+ מטבע (C)", "btn-coin");
+        Button coinBtn = button(messages.getString("insert.coin"), "btn-coin");
         coinBtn.setOnAction(e -> insertCoin(false));
 
-        Button expandBtn = button("הגדל וידאו (V)", "btn-primary");
+        Button expandBtn = button(messages.getString("video.expand"), "btn-primary");
         expandBtn.setOnAction(e -> toggleVideoExpand());
 
-        Button cfgBtn = button("הגדרות (F1)", "btn-secondary");
+        Button cfgBtn = button(messages.getString("settings"), "btn-secondary");
         cfgBtn.setOnAction(e -> openConfig());
 
-        Button repBtn = button("דוחות (F2)", "btn-secondary");
+        Button repBtn = button(messages.getString("reports"), "btn-secondary");
         repBtn.setOnAction(e -> openReport());
 
         HBox topBar = new HBox(12, brand, creditsLabel, nowPlayingLabel, alertLabel, coinBtn, expandBtn, cfgBtn, repBtn);
@@ -146,7 +151,7 @@ public class JukeboxApp extends Application {
         rootLayout.setTop(topBar);
 
         // Left: Search + Artist/Folder Cards
-        searchField.setPromptText("חיפוש שיר או אמן... (Search)");
+        searchField.setPromptText(messages.getString("search.placeholder"));
         searchField.getStyleClass().add("search-field");
         searchField.textProperty().addListener((obs, o, n) -> applySearch(n));
         searchField.setOnAction(e -> {
@@ -164,7 +169,7 @@ public class JukeboxApp extends Application {
 
         statsLabel.setStyle("-fx-text-fill: #64748b; -fx-font-size: 12px;");
 
-        leftBox = new VBox(8, sectionTitle("תיקיות / אמנים (FOLDERS)"), searchField, folderScroll, statsLabel);
+        leftBox = new VBox(8, sectionTitle(messages.getString("folders.title")), searchField, folderScroll, statsLabel);
         leftBox.setPadding(new Insets(12));
         leftBox.setPrefWidth(340);
         VBox.setVgrow(folderScroll, Priority.ALWAYS);
@@ -178,11 +183,11 @@ public class JukeboxApp extends Application {
             }
         });
 
-        Button playSelBtn = button("▶ נגן / הוסף לתור (Enter)", "btn-primary");
+        Button playSelBtn = button(messages.getString("play.now"), "btn-primary");
         playSelBtn.setMaxWidth(Double.MAX_VALUE);
         playSelBtn.setOnAction(e -> playSelectedTrack());
 
-        centerBox = new VBox(8, sectionTitle("שירים וקליפים (TRACKS)"), trackList, playSelBtn);
+        centerBox = new VBox(8, sectionTitle(messages.getString("tracks.title")), trackList, playSelBtn);
         centerBox.setPadding(new Insets(12, 6, 12, 6));
         VBox.setVgrow(trackList, Priority.ALWAYS);
 
@@ -243,11 +248,11 @@ public class JukeboxApp extends Application {
         queueList.getStyleClass().add("jukebox-list");
         queueList.setItems(player.getQueue());
         queueList.setCellFactory(lv -> new QueueCell());
-        queueBox = new VBox(6, sectionTitle("תור ניגון (UP NEXT)"), queueList);
+        queueBox = new VBox(6, sectionTitle(messages.getString("queue.title")), queueList);
         VBox.setVgrow(queueList, Priority.ALWAYS);
         VBox.setVgrow(queueBox, Priority.ALWAYS);
 
-        rightBox = new VBox(10, sectionTitle("נגן מובנה (BUILT-IN PLAYER)"), mediaPane, controlsBox, queueBox);
+        rightBox = new VBox(10, sectionTitle(messages.getString("player.title")), mediaPane, controlsBox, queueBox);
         rightBox.setPadding(new Insets(12));
         rightBox.setPrefWidth(470);
         VBox.setVgrow(mediaPane, Priority.SOMETIMES);
@@ -263,8 +268,8 @@ public class JukeboxApp extends Application {
         player.totalDurationProperty().addListener((obs, o, tot) -> updateProgressUi(player.currentTimeProperty().get(), tot));
         player.currentTrackProperty().addListener((obs, o, item) -> {
             if (item == null) {
-                audioOverlayTitle.setText("ROCKOLA UBUNTU");
-                audioOverlaySub.setText("בחר שיר או וידאו לניגון");
+                audioOverlayTitle.setText(messages.getString("app.title"));
+                audioOverlaySub.setText(messages.getString("status.idle"));
                 audioOverlayBox.setVisible(true);
             } else if (item.isVideo()) {
                 audioOverlayBox.setVisible(false);
@@ -276,7 +281,7 @@ public class JukeboxApp extends Application {
             resetDemoTimer();
         });
 
-        Label footer = new Label("חיצים: ניווט | Enter: נגן/הוסף | Space: השהה | C: הכנס מטבע | Del: הסר מהתור | V: הגדל וידאו | F1: הגדרות | F2: דוחות | F11: מסך מלא");
+        Label footer = new Label(messages.getString("footer.help"));
         footer.getStyleClass().add("footer-bar");
         footer.setMaxWidth(Double.MAX_VALUE);
         rootLayout.setBottom(footer);
@@ -307,12 +312,12 @@ public class JukeboxApp extends Application {
         library.scan(Path.of(cfg.getMediaPath()), formats);
         List<String> names = library.getFolderNames();
         Map<String, Integer> stats = library.getStats();
-        statsLabel.setText("תיקיות: " + stats.get("folders") + " | שירים: " + stats.get("audio") + " | וידאו: " + stats.get("videos"));
+        statsLabel.setText(messages.getString("folders.count") + ": " + stats.get("folders") + " | " + messages.getString("audio.count") + ": " + stats.get("audio") + " | " + messages.getString("video.count") + ": " + stats.get("videos"));
 
         if (names.isEmpty()) {
             folderTiles.getChildren().clear();
             trackList.setItems(FXCollections.observableArrayList());
-            alertLabel.setText("לא נמצאו קבצים בנתיב: " + cfg.getMediaPath());
+            alertLabel.setText(messages.getString("no.media") + " " + cfg.getMediaPath());
             return;
         }
         alertLabel.setText("");
@@ -331,7 +336,7 @@ public class JukeboxApp extends Application {
             title.getStyleClass().add("folder-tile-title");
             title.setWrapText(true);
 
-            Label sub = new Label(count + " קבצים");
+            Label sub = new Label(count + " " + messages.getString("files.count"));
             sub.getStyleClass().add("folder-tile-count");
 
             VBox tile = new VBox(4, title, sub);
@@ -373,7 +378,7 @@ public class JukeboxApp extends Application {
         }
         if (!cfg.isFreePlay() && credits <= 0) {
             SoundEffects.playError();
-            alertLabel.setText("הכנס מטבע! / INSERT COIN");
+            alertLabel.setText(messages.getString("error.insert_coin"));
             return;
         }
         if (!cfg.isFreePlay()) {
@@ -406,10 +411,10 @@ public class JukeboxApp extends Application {
     private void updateCreditsLabel() {
         creditsLabel.getStyleClass().removeAll("credits-badge", "credits-badge-empty");
         if (cfg.isFreePlay()) {
-            creditsLabel.setText("FREE PLAY");
+            creditsLabel.setText(messages.getString("credits.free"));
             creditsLabel.getStyleClass().add("credits-badge");
         } else {
-            creditsLabel.setText("קרדיטים: " + credits);
+            creditsLabel.setText(messages.getString("credits.label") + " " + credits);
             creditsLabel.getStyleClass().add(credits > 0 ? "credits-badge" : "credits-badge-empty");
         }
     }
@@ -425,7 +430,7 @@ public class JukeboxApp extends Application {
             rootLayout.setCenter(expanded);
         } else {
             rightBox.getChildren().setAll(
-                    sectionTitle("נגן מובנה (BUILT-IN PLAYER)"),
+                    sectionTitle(messages.getString("player.title")),
                     mediaPane,
                     controlsBox,
                     queueBox
@@ -437,7 +442,7 @@ public class JukeboxApp extends Application {
     }
 
     private void openConfig() {
-        if (PasswordPrompt.verify(primaryStage, "הגדרות מערכת", cfg.getPwdConfig())) {
+        if (PasswordPrompt.verify(primaryStage, messages.getString("config.title"), cfg.getPwdConfig())) {
             if (ConfigDialog.show(primaryStage, db, cfg)) {
                 this.cfg = db.loadConfig();
                 player.setVolumePercent(cfg.getVolume());
@@ -451,7 +456,7 @@ public class JukeboxApp extends Application {
     }
 
     private void openReport() {
-        if (PasswordPrompt.verify(primaryStage, "דוחות מטבעות", cfg.getPwdReport())) {
+        if (PasswordPrompt.verify(primaryStage, messages.getString("reports.title"), cfg.getPwdReport())) {
             ReportDialog.show(primaryStage, db);
         }
     }
