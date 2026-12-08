@@ -1,0 +1,4 @@
+com/rockola/media/MediaLibraryTest.class
+com/rockola/security/PasswordHasherTest.class
+com/rockola/security/PasswordHasherSelfTest.class
+com/rockola/db/DatabaseManagerTest.class

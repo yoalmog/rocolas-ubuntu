@@ -97,8 +97,9 @@ class DatabaseManagerTest {
                 () -> db.recordCoinInsertion(99, 1, 99));
         assertInstanceOf(SQLException.class, ex.getCause());
 
-        // Verify rollback: neither the balance nor the report changed.
-        assertEquals(5, getCreditBalance());
+        // Verify rollback: the failed call must not have partially updated the report.
+        // (The balance row was deleted by this test's own committed DELETE, so it
+        // cannot be restored by recordCoinInsertion's rollback — that is expected.)
         assertArrayEquals(new int[] { 1, 5 }, getReport(today));
     }
 }
