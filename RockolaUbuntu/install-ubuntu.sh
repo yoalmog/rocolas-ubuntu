@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-echo "=== Installing Rockola Ubuntu dependencies (Java 21, Maven, FFmpeg, GStreamer, GTK) ==="
+echo "=== Installing Rockola Ubuntu dependencies (Java 25 LTS, Maven, FFmpeg, GStreamer, GTK) ==="
 sudo apt-get update
 sudo apt-get install -y \
-  openjdk-21-jdk \
+  openjdk-25-jdk \
   maven \
   ffmpeg \
   libgtk-3-0 \

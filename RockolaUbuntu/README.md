@@ -9,6 +9,8 @@ Built-in JavaFX + SQLite jukebox application for Ubuntu, designed to run directl
 - **Admin Screens**: Password-protected Config (`F1`) and Reports (`F2`). Default password for both: `1234` (change it inside `F1` Config).
 
 ## Ubuntu Setup & Run
+The installer installs OpenJDK 25 LTS.
+
 ```bash
 cd RockolaUbuntu
 chmod +x install-ubuntu.sh run-ubuntu.sh
