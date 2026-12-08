@@ -9,8 +9,6 @@ Built-in JavaFX + SQLite jukebox application for Ubuntu, designed to run directl
 - **Admin Screens**: Password-protected Config (`F1`) and Reports (`F2`). Default password for both: `1234` (change it inside `F1` Config).
 
 ## Ubuntu Setup & Run
-The installer installs OpenJDK 25 LTS.
-
 ```bash
 cd RockolaUbuntu
 chmod +x install-ubuntu.sh run-ubuntu.sh
@@ -27,3 +25,7 @@ You can either:
    sudo ln -s "/media/$USER/<DRIVE_NAME>/<MUSIC_FOLDER>" /media/VIDEOS/VIDEOX
    ```
 2. Or press `F1` (password `1234`) -> **Browse...** to select your mounted hard-drive folder directly.
+
+## Database backup and restore
+
+See `DATABASE_BACKUP_RESTORE_HE.md`. Close Rockola before restoring. Use `python3 scripts/manage-db.py backup` or `python3 scripts/manage-db.py restore <backup-file>`.

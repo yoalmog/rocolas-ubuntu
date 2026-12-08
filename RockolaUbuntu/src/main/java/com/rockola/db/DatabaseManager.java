@@ -248,6 +248,45 @@ public class DatabaseManager {
         }
     }
 
+    /** Persist the credit balance and the corresponding coin report atomically. */
+    public void recordCoinInsertion(int newCreditBalance, int coinsAdded, int creditsAdded) {
+        String today = LocalDate.now().format(DATE_FMT);
+        try (Connection conn = connect()) {
+            conn.setAutoCommit(false);
+            try {
+                try (PreparedStatement ps = conn.prepareStatement(
+                        "UPDATE rescue_coin SET coin = ? WHERE id = 1")) {
+                    ps.setInt(1, Math.max(0, newCreditBalance));
+                    if (ps.executeUpdate() != 1) {
+                        throw new SQLException("Credit balance row is missing");
+                    }
+                }
+                try (PreparedStatement ps = conn.prepareStatement("""
+                    INSERT INTO reporte (dia, cantidad, creditos) VALUES (?, ?, ?)
+                    ON CONFLICT(dia) DO UPDATE SET
+                        cantidad = cantidad + excluded.cantidad,
+                        creditos = creditos + excluded.creditos
+                    """)) {
+                    ps.setString(1, today);
+                    ps.setInt(2, Math.max(0, coinsAdded));
+                    ps.setInt(3, Math.max(0, creditsAdded));
+                    ps.executeUpdate();
+                }
+                conn.commit();
+            } catch (SQLException e) {
+                conn.rollback();
+                throw e;
+            }
+        } catch (SQLException e) {
+            throw new IllegalStateException("Failed to persist coin and report atomically", e);
+        }
+    }
+
+    /** Persist a free-play/test credit pulse without counting a physical coin. */
+    public void persistCreditBalance(int newCreditBalance) {
+        saveCredits(newCreditBalance);
+    }
+
     public void recordCoin(int coinsAdded, int creditsAdded) {
         String today = LocalDate.now().format(DATE_FMT);
         try (Connection conn = connect();

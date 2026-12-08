@@ -24,6 +24,7 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
@@ -65,9 +66,9 @@ public class JukeboxApp extends Application {
     private final StackPane mediaPane = new StackPane();
     private final Label audioOverlayTitle = new Label("ROCKOLA UBUNTU");
     private final Label audioOverlaySub = new Label("בחר שיר או וידאו לניגון");
-    private final VBox audioOverlayBox = new VBox(8, Icons.musicNote(42, "#fbbf24"), audioOverlayTitle, audioOverlaySub);
+    private final VBox audioOverlayBox = new VBox(6, audioOverlayTitle, audioOverlaySub);
 
-    private final Button pauseBtn = new Button();
+    private final Button pauseBtn = new Button("⏸");
     private final Slider seekSlider = new Slider(0, 100, 0);
     private final Label timeLabel = new Label("00:00 / 00:00");
     private final Slider volumeSlider = new Slider(0, 100, 85);
@@ -118,9 +119,7 @@ public class JukeboxApp extends Application {
         rootLayout = new BorderPane();
 
         // Top bar
-        Label brand = new Label("ROCKOLA UBUNTU");
-        brand.setGraphic(Icons.musicNote(22, "#fbbf24"));
-        brand.setGraphicTextGap(8);
+        Label brand = new Label("♪ ROCKOLA UBUNTU");
         brand.getStyleClass().add("brand-title");
 
         creditsLabel.getStyleClass().add("credits-badge");
@@ -129,16 +128,16 @@ public class JukeboxApp extends Application {
 
         alertLabel.getStyleClass().add("alert-banner");
 
-        Button coinBtn = button("מטבע (C)", Icons.coin(18, "#ffffff"), "הכנס מטבע", "btn-coin");
+        Button coinBtn = button("+ מטבע (C)", "btn-coin");
         coinBtn.setOnAction(e -> insertCoin(false));
 
-        Button expandBtn = button("הגדל וידאו (V)", Icons.expand(18, "#ffffff"), "הגדל או הקטן נגן וידאו", "btn-primary");
+        Button expandBtn = button("הגדל וידאו (V)", "btn-primary");
         expandBtn.setOnAction(e -> toggleVideoExpand());
 
-        Button cfgBtn = button("הגדרות (F1)", Icons.settings(18, "#f8fafc"), "פתח הגדרות", "btn-secondary");
+        Button cfgBtn = button("הגדרות (F1)", "btn-secondary");
         cfgBtn.setOnAction(e -> openConfig());
 
-        Button repBtn = button("דוחות (F2)", Icons.chart(18, "#f8fafc"), "פתח דוחות מטבעות", "btn-secondary");
+        Button repBtn = button("דוחות (F2)", "btn-secondary");
         repBtn.setOnAction(e -> openReport());
 
         HBox topBar = new HBox(12, brand, creditsLabel, nowPlayingLabel, alertLabel, coinBtn, expandBtn, cfgBtn, repBtn);
@@ -163,7 +162,7 @@ public class JukeboxApp extends Application {
         folderScroll.setFitToWidth(true);
         folderScroll.setStyle("-fx-background: #090d16; -fx-background-color: #090d16; -fx-border-color: transparent;");
 
-        statsLabel.getStyleClass().add("stats-label");
+        statsLabel.setStyle("-fx-text-fill: #64748b; -fx-font-size: 12px;");
 
         leftBox = new VBox(8, sectionTitle("תיקיות / אמנים (FOLDERS)"), searchField, folderScroll, statsLabel);
         leftBox.setPadding(new Insets(12));
@@ -179,7 +178,7 @@ public class JukeboxApp extends Application {
             }
         });
 
-        Button playSelBtn = button("נגן / הוסף לתור (Enter)", Icons.play(18, "#ffffff"), "נגן או הוסף שיר לתור", "btn-primary");
+        Button playSelBtn = button("▶ נגן / הוסף לתור (Enter)", "btn-primary");
         playSelBtn.setMaxWidth(Double.MAX_VALUE);
         playSelBtn.setOnAction(e -> playSelectedTrack());
 
@@ -204,20 +203,17 @@ public class JukeboxApp extends Application {
         mediaPane.setMinHeight(230);
 
         // Controls bar
-        pauseBtn.setGraphic(Icons.pause(18, "#f8fafc"));
-        pauseBtn.setAccessibleText("השהה או המשך ניגון");
         pauseBtn.getStyleClass().add("btn-secondary");
         pauseBtn.setFocusTraversable(false);
         pauseBtn.setOnAction(e -> player.togglePause());
 
-        Button nextBtn = button("", Icons.skipNext(18, "#f8fafc"), "דלג לשיר הבא", "btn-secondary");
+        Button nextBtn = button("⏭", "btn-secondary");
         nextBtn.setOnAction(e -> player.skipNext());
 
-        Button stopBtn = button("", Icons.stop(18, "#ffffff"), "עצור ניגון", "btn-danger");
+        Button stopBtn = button("⏹", "btn-danger");
         stopBtn.setOnAction(e -> player.stop());
 
         seekSlider.setMaxWidth(Double.MAX_VALUE);
-        seekSlider.setAccessibleText("פס התקדמות השיר");
         HBox.setHgrow(seekSlider, Priority.ALWAYS);
         seekSlider.setOnMousePressed(e -> seekingByUser = true);
         seekSlider.setOnMouseReleased(e -> {
@@ -230,11 +226,9 @@ public class JukeboxApp extends Application {
 
         timeLabel.getStyleClass().add("time-label");
 
-        Label volIcon = new Label();
-        volIcon.setGraphic(Icons.volume(18, "#94a3b8"));
-        volIcon.setAccessibleText("עוצמת שמע");
-        volumeSlider.setPrefWidth(105);
-        volumeSlider.setAccessibleText("בקרת עוצמת שמע");
+        Label volIcon = new Label("🔊");
+        volIcon.setStyle("-fx-text-fill: #94a3b8;");
+        volumeSlider.setPrefWidth(95);
         volumeSlider.valueProperty().addListener((obs, o, n) -> player.setVolumePercent(n.intValue()));
 
         HBox transportRow = new HBox(8, pauseBtn, nextBtn, stopBtn, seekSlider, timeLabel);
@@ -264,8 +258,7 @@ public class JukeboxApp extends Application {
 
         // Bindings
         player.statusTextProperty().addListener((obs, o, status) -> nowPlayingLabel.setText(status));
-        player.pausedProperty().addListener((obs, o, isPaused) ->
-                pauseBtn.setGraphic(isPaused ? Icons.play(18, "#f8fafc") : Icons.pause(18, "#f8fafc")));
+        player.pausedProperty().addListener((obs, o, isPaused) -> pauseBtn.setText(isPaused ? "▶" : "⏸"));
         player.currentTimeProperty().addListener((obs, o, cur) -> updateProgressUi(cur, player.totalDurationProperty().get()));
         player.totalDurationProperty().addListener((obs, o, tot) -> updateProgressUi(player.currentTimeProperty().get(), tot));
         player.currentTrackProperty().addListener((obs, o, item) -> {
@@ -276,7 +269,7 @@ public class JukeboxApp extends Application {
             } else if (item.isVideo()) {
                 audioOverlayBox.setVisible(false);
             } else {
-                audioOverlayTitle.setText(item.title());
+                audioOverlayTitle.setText("♪  " + item.title());
                 audioOverlaySub.setText(item.folderName());
                 audioOverlayBox.setVisible(true);
             }
@@ -344,16 +337,8 @@ public class JukeboxApp extends Application {
             VBox tile = new VBox(4, title, sub);
             tile.setPrefWidth(145);
             tile.setMinHeight(62);
-            tile.setFocusTraversable(true);
-            tile.setAccessibleText(name + " (" + count + " קבצים)");
             tile.getStyleClass().add(name.equals(selectedFolder) ? "folder-tile-selected" : "folder-tile");
             tile.setOnMouseClicked(e -> selectFolder(name));
-            tile.setOnKeyPressed(e -> {
-                if (e.getCode() == KeyCode.ENTER || e.getCode() == KeyCode.SPACE) {
-                    selectFolder(name);
-                    e.consume();
-                }
-            });
             folderTiles.getChildren().add(tile);
         }
     }
@@ -404,11 +389,15 @@ public class JukeboxApp extends Application {
 
     private void insertCoin(boolean freePulse) {
         int added = cfg.getCreditPerCoin();
-        credits += added;
-        db.saveCredits(credits);
-        if (!freePulse) {
-            db.recordCoin(1, added);
+        int updatedBalance = credits + added;
+        if (freePulse) {
+            db.persistCreditBalance(updatedBalance);
+        } else {
+            // Balance and daily report must commit together; never count a coin
+            // if persisting its credits failed (or vice versa).
+            db.recordCoinInsertion(updatedBalance, 1, added);
         }
+        credits = updatedBalance;
         updateCreditsLabel();
         alertLabel.setText("");
         SoundEffects.playCoin();
@@ -533,10 +522,8 @@ public class JukeboxApp extends Application {
         return l;
     }
 
-    private static Button button(String text, javafx.scene.Node icon, String accessibleText, String styleClass) {
-        Button b = new Button(text, icon);
-        b.setGraphicTextGap(6);
-        b.setAccessibleText(accessibleText);
+    private static Button button(String text, String styleClass) {
+        Button b = new Button(text);
         b.getStyleClass().add(styleClass);
         b.setFocusTraversable(false);
         return b;
@@ -584,10 +571,8 @@ public class JukeboxApp extends Application {
             title.setStyle("-fx-text-fill: inherit; -fx-font-size: 13px;");
             HBox.setHgrow(title, Priority.ALWAYS);
 
-            Button remove = new Button();
-            remove.setGraphic(Icons.close(14, "#ffffff"));
-            remove.setAccessibleText("הסר מהתור");
-            remove.getStyleClass().addAll("btn-danger", "btn-icon-compact");
+            Button remove = new Button("✕");
+            remove.getStyleClass().add("btn-danger");
             remove.setFocusTraversable(false);
             remove.setOnAction(e -> player.removeAt(getIndex()));
 
